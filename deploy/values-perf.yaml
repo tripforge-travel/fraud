@@ -1,7 +1,7 @@
 # fraud: perf environment.
 image:
   repository: __ECR_REGISTRY__/tripforge/fraud
-  tag: 0.1.0-85e9c9a
+  tag: 0.1.0-dc8594d
 replicas: 2
 resources:
   requests:
