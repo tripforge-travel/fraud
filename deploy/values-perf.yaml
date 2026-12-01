@@ -1,0 +1,22 @@
+# fraud: perf environment.
+image:
+  repository: __ECR_REGISTRY__/tripforge/fraud
+  tag: 0.1.0-0000000
+
+replicas: 2
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 768Mi
+
+env:
+  # the perf RDS PostgreSQL endpoint (set by the platform team)
+  DB_HOST: __RDS_ENDPOINT__
+  DB_NAME: fraud_perf
+
+secrets:
+  - { env: DB_USERNAME, key: tripforge/perf/fraud/db, property: username }
+  - { env: DB_PASSWORD, key: tripforge/perf/fraud/db, property: password }

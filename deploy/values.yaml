@@ -1,0 +1,17 @@
+# fraud: common values for the platform's tripforge-service chart.
+service:
+  name: fraud
+  team: booking
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+env:
+  # PostgreSQL (host and database name per environment)
+  DB_PORT: "5432"
+
+config:
+  fraud:
+    decline-threshold: 80
+    review-threshold: 50
